@@ -6,6 +6,7 @@
  * Si el documento `bespoke` no existe, apertura con los textos de i18n y contacto.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Motion from '../components/motion/Motion.astro';
 import BlockRenderer from '../components/blocks/BlockRenderer.astro';
 import ContactCta from '../components/contact/ContactCta.astro';
 import { pad2, stepsAnchors } from '../components/blocks/layout';
@@ -36,6 +37,7 @@ const seoDescription = pickLocale(page?.seo?.description, locale) || intro;
 ---
 
 <BaseLayout locale={locale} title={seoTitle} description={seoDescription}>
+  <Motion />
   <article class="bespoke">
     <header class="bespoke-hero">
       <p class="bespoke-hero__eyebrow eyebrow">{t(locale, 'bespoke.eyebrow')}</p>

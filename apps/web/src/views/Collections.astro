@@ -9,6 +9,7 @@
  * - Si solo una línea tiene colecciones, el filtro no se muestra.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Motion from '../components/motion/Motion.astro';
 import SanityImage from '../components/media/SanityImage.astro';
 import { localizedPath, pickLocale, t, type Locale, type UiKey } from '../i18n/utils';
 import { getCollections } from '../lib/sanity/api';
@@ -40,6 +41,7 @@ const filters = [
 ---
 
 <BaseLayout locale={locale} title={title} description={intro}>
+  <Motion />
   <div class="collections-index">
     <header class="index-header">
       <h1 class="index-header__title" data-reveal>{title}</h1>

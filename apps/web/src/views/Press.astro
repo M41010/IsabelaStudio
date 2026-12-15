@@ -8,6 +8,7 @@
  * (y «Prensa» ya no aparece en el menú: ver `getHasPress`).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Motion from '../components/motion/Motion.astro';
 import SanityImage from '../components/media/SanityImage.astro';
 import { localizedPath, pickLocale, t, type Locale } from '../i18n/utils';
 import { getPressItems } from '../lib/sanity/api';
@@ -42,6 +43,7 @@ const isEmpty = items.length === 0;
 ---
 
 <BaseLayout locale={locale} title={title} description={intro} noindex={isEmpty}>
+  <Motion />
   <div class="press">
     <header class="press-header">
       <p class="eyebrow press-header__eyebrow">{t(locale, 'press.eyebrow')}</p>

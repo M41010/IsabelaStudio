@@ -7,6 +7,7 @@
  * Si el documento `about` no existe, se pinta la apertura con los textos de i18n.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Motion from '../components/motion/Motion.astro';
 import BlockRenderer from '../components/blocks/BlockRenderer.astro';
 import ContactCta from '../components/contact/ContactCta.astro';
 import { pad2 } from '../components/blocks/layout';
@@ -32,6 +33,7 @@ const crafts = [t(locale, 'about.craftDesign'), t(locale, 'about.craftPattern'),
 ---
 
 <BaseLayout locale={locale} title={seoTitle} description={seoDescription}>
+  <Motion />
   <article class="about">
     <header class="about-hero">
       <div class="about-hero__heading">

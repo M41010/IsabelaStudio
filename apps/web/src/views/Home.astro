@@ -5,6 +5,7 @@
  * Los `data-reveal` son para la capa de motion (paso 6): sin JS todo es visible.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Motion from '../components/motion/Motion.astro';
 import MuxVideo from '../components/media/MuxVideo.astro';
 import SanityImage from '../components/media/SanityImage.astro';
 import RichText from '../components/text/RichText.astro';
@@ -58,7 +59,12 @@ const seoDescription =
 ---
 
 <BaseLayout locale={locale} title={seoTitle} description={seoDescription} headerVariant="overlay">
-  <section class:list={['hero', { 'hero--no-media': !settings.heroVideo }]} data-header-overlay-until>
+  <Motion />
+  <section
+    class:list={['hero', { 'hero--no-media': !settings.heroVideo }]}
+    data-header-overlay-until
+    data-parallax="hero"
+  >
     {
       settings.heroVideo && (
         <MuxVideo
@@ -73,7 +79,7 @@ const seoDescription =
     }
     <div class="hero__scrim" aria-hidden="true"></div>
 
-    <div class="hero__brand">
+    <div class="hero__brand" data-reveal="fade">
       {tagline && <p class="hero__tagline">{tagline}</p>}
       <h1 class="hero__title">
         {

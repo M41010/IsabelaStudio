@@ -4,6 +4,7 @@
  * canales (email e Instagram) con el mismo lenguaje visual que la llamada de la portada.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Motion from '../components/motion/Motion.astro';
 import ContactCta from '../components/contact/ContactCta.astro';
 import { t, type Locale } from '../i18n/utils';
 import type { CtaBlock } from '../lib/sanity/types';
@@ -21,6 +22,7 @@ const channelsOnly: CtaBlock = { _type: 'ctaBlock', _key: 'contact-page', channe
 ---
 
 <BaseLayout locale={locale} title={title} description={intro}>
+  <Motion />
   <div class="contact-page">
     <header class="contact-page__header">
       <p class="eyebrow contact-page__eyebrow">{title}</p>

@@ -5,6 +5,7 @@
  * colección. Las fotos de la narrativa se abren en el visor a pantalla completa.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Motion from '../components/motion/Motion.astro';
 import SanityImage from '../components/media/SanityImage.astro';
 import BlockRenderer from '../components/blocks/BlockRenderer.astro';
 import { localizedPath, pickLocale, t, type Locale } from '../i18n/utils';
@@ -45,6 +46,7 @@ const next = nextSummary
 ---
 
 <BaseLayout locale={locale} title={seoTitle} description={seoDescription} noindex={!collection}>
+  <Motion />
   {
     collection ? (
       <article class="collection">
