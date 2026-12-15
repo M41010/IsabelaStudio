@@ -22,17 +22,17 @@ const id = number ? `${locale === 'es' ? 'capitulo' : 'chapter'}-${number}` : un
 
 {
   title && (
-    <div class="b-chapter b-wrap" data-reveal>
+    <div class="b-chapter b-wrap">
       {number && (
-        <p class="b-chapter__num" aria-hidden="true">
+        <p class="b-chapter__num" aria-hidden="true" data-reveal>
           {number}
         </p>
       )}
-      <h2 class="b-chapter__title" id={id}>
+      <h2 class="b-chapter__title" id={id} data-reveal>
         {number && <span class="visually-hidden">{number}. </span>}
         {title}
       </h2>
-      {intro && <p class="b-chapter__intro">{intro}</p>}
+      {intro && <p class="b-chapter__intro" data-reveal>{intro}</p>}
     </div>
   )
 }
