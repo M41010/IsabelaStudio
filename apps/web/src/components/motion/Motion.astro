@@ -1,0 +1,63 @@
+---
+/**
+ * Activa la capa de motion (`scripts/motion.ts`) en la vista que lo incluye.
+ * Va al principio de la vista, antes de cualquier `[data-reveal]`.
+ *
+ * El script en línea marca `html.motion` antes de que se pinten los elementos, para que
+ * no aparezcan y desaparezcan. Si el módulo no llega a cargar (red lenta, error), a los
+ * 3 s se quita la marca y todo se ve sin animar. Con `prefers-reduced-motion` no se marca.
+ */
+---
+
+<script is:inline>
+  (() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const html = document.documentElement;
+    html.classList.add('motion');
+    setTimeout(() => {
+      if (!html.classList.contains('motion-ready')) html.classList.remove('motion');
+    }, 3000);
+  })();
+</script>
+
+<script>
+  import '../../scripts/motion';
+</script>
+
+<style is:global>
+  /* Estado previo a la animación: el JS fija el de partida y los revela (autoAlpha). */
+  html.motion [data-reveal] {
+    visibility: hidden;
+  }
+
+  /* El parallax mueve la foto en cada fotograma: la transición del zoom al pasar el
+     ratón (blocks.css) la frenaría. */
+  html.motion [data-parallax] .sanity-img {
+    transition: none;
+  }
+
+  /* Máscara de cada línea (SplitText): margen para que no corte los descendentes. */
+  .motion-line-mask {
+    padding-block-end: 0.12em;
+    margin-block-end: -0.12em;
+  }
+
+  /* Reglas de lenis/dist/lenis.css que aplican aquí. */
+  html.lenis,
+  html.lenis body {
+    block-size: auto;
+  }
+
+  /* Con Lenis el suavizado es suyo (también en las anclas): el nativo lo estorbaría. */
+  html.lenis {
+    scroll-behavior: auto;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+</style>
